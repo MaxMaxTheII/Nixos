@@ -5,12 +5,10 @@ import QtQuick
 
 PopupWindow {
     id: root 
-    anchor.window: barPanel
-    anchor.rect.x: parentWindow.width / 2 - width / 2
-    anchor.rect.y: parentWindow.height
-    implicitWidth: 500
-    implicitHeight: 500
+//    anchor.item: systemStatsButton
+    anchor.gravity:Edges.Bottom
     visible:false
+    default property alias content: popupContent.data
     Item {
         id: popupContent
         anchors.fill: parent
@@ -29,15 +27,15 @@ PopupWindow {
     }
     Timer{
         id:popupTimer
-        interval:2000
-        onTriggered:{if(!popupArea.containsMouse){fadeOut.start()}}
+        interval:500
+        onTriggered:{if(!popupArea.containsMouse){root.visible = false }}
     }
     OpacityAnimator {
         id:fadeOut
-        target: popupContent
+        target: root
         from: 1
         to: 0
-        duration: 500
+        duration: 2000
         onFinished: root.visible = false    
     }
 }

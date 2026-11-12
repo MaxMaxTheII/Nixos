@@ -6,11 +6,35 @@ import QtQuick.Layouts
 
 
 Item {
-    id: root 
-    /*RowLayout{
-        Repeater{
-            model:1
+    id: root
+    implicitHeight: row.implicitHeight
+    implicitWidth: row.implicitWidth
+    RowLayout{
+        id:row
+        Repeater {
+            model: SystemTray.items
+
+            delegate: Item {
+                required property SystemTrayItem modelData
+
+                implicitWidth: 24
+                implicitHeight: 24
+
+                Image {
+                    anchors.fill: parent
+                    source: modelData.icon
+                    fillMode: Image.PreserveAspectFit
+                }
+
+                MouseArea {
+                    anchors.fill: parent
+
+                    onClicked: {
+                        console.log("Clicked:", modelData.id)
+                        modelData.activate()
+                    }
+                }
+            }
         }
-    }*/
-    Text{text:"asdasdsd"}
+    }
 }

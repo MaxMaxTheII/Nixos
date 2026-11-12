@@ -206,7 +206,14 @@ Item {
             Rectangle {
                 anchors.fill: parent
                 color: Constants.colBg
-
+                component Spacer: Rectangle {
+                    Layout.preferredWidth: 1
+                    Layout.preferredHeight: 16
+                    Layout.alignment: Qt.AlignVCenter
+                    Layout.leftMargin: 0
+                    Layout.rightMargin: 8
+                    color: Constants.colMuted
+                }
                 RowLayout {
                     anchors.left: parent.left
                     spacing: 0
@@ -267,15 +274,7 @@ Item {
                             }
                         }
                     }
-
-                    Rectangle {
-                        Layout.preferredWidth: 1
-                        Layout.preferredHeight: 16
-                        Layout.alignment: Qt.AlignVCenter
-                        Layout.leftMargin: 8
-                        Layout.rightMargin: 8
-                        color: Constants.colMuted
-                    }
+                    Spacer{}
 
                     Text {
                         text: currentLayout
@@ -286,15 +285,7 @@ Item {
                         Layout.leftMargin: 5
                         Layout.rightMargin: 5
                     }
-
-                    Rectangle {
-                        Layout.preferredWidth: 1
-                        Layout.preferredHeight: 16
-                        Layout.alignment: Qt.AlignVCenter
-                        Layout.leftMargin: 2
-                        Layout.rightMargin: 8
-                        color: Constants.colMuted
-                    }
+                    Spacer{}
 
                     Text {
                         text: activeWindow
@@ -307,50 +298,11 @@ Item {
                         elide: Text.ElideRight
                         maximumLineCount: 1
                     }
-                    /*
-                    Text {
-                        text: kernelVersion
-                        color: Constants.colRed
-                        font.pixelSize: Constants.fontSize
-                        font.family: Constants.fontFamily
-                        font.bold: true
-                        Layout.rightMargin: 8
-                    }
-                    */
                }
-                Text {
-                    id: clockText
-                    property string layout: ma.containsMouse ? "ddd, MMM dd - HH:mm":"HH:mm"   
-                    text: Qt.formatDateTime(new Date(), layout)
-                    color: Constants.colCyan
-                    font.pixelSize: Constants.fontSize
-                    font.family: Constants.fontFamily
-                    font.bold: true
-                    anchors.centerIn: parent
-                    
-                    
-                    Timer {
-                        interval: 1000
-                        running: true
-                        repeat: true
-                        onTriggered: clockText.text = Qt.formatDateTime(new Date(), clockText.layout)
-                    }
-                    MouseArea {
-                        id:ma
-                        anchors.fill: parent
-                        hoverEnabled:true
-                    }
-
-                    /*Timer {
-                        interval: 1000
-                        running: true
-                        repeat: true
-                        onTriggered: clockText.text = Qt.formatDateTime(new Date(), "ddd, MMM dd - HH:mm")
-                    }*/
-                }
+                Calender{}
                 RowLayout {
                     anchors.right: parent.right
-                    Rectangle {
+                    Spacer{}
                        /*RotationAnimator on rotation {
                             from: 0;
                             to: 360;
@@ -358,13 +310,6 @@ Item {
                             easing.type: Easing.InOutElastic
                         }*/
                         //https://doc.qt.io/qt-6/qml-qtquick-animator.html#easing-prop
-                        Layout.preferredWidth: 1
-                        Layout.preferredHeight: 16
-                        Layout.alignment: Qt.AlignVCenter
-                        Layout.leftMargin: 0
-                        Layout.rightMargin: 8
-                        color: Constants.colMuted
-                    }
                     Text{
                         id:systemStatsButton
                         text:"󱗼"
@@ -377,11 +322,17 @@ Item {
                             id:maSystemMenu
                             anchors.fill: parent
                             hoverEnabled: true
-                            onExited:systemStats.visible=false
-                            onEntered:systemStats.visible=true
+//                            onExited:systemStats.popupTimer.restart()
+                            //onExited:systemStats.deactivate()
+                            onEntered:{
+                                systemStats.visible=true;
+                                //systemStats.activate()
+                            }
                         }
                         HoverMenu{
+                        //HM{
                             id:systemStats
+                            anchor.item : systemStatsButton
                             ColumnLayout{
                                 Text {
                                     text: "  " + cpuUsage + "%"
@@ -391,8 +342,6 @@ Item {
                                     font.bold: true
                                     Layout.rightMargin: 8
                                 }
-
-
                                 Text {
                                     text: "  " + memUsage + "%"
                                     color: Constants.colCyan
@@ -401,8 +350,6 @@ Item {
                                     font.bold: true
                                     Layout.rightMargin: 8
                                 }
-
-
                                 Text {
                                     text: "  " + diskUsage + "%"
                                     color: Constants.colBlue
@@ -411,8 +358,6 @@ Item {
                                     font.bold: true
                                     Layout.rightMargin: 8
                                 }
-
-
                                 Text {
                                     text: (volumeLevel == 0)?"󰝟":(volumeLevel <= 25)?"󰕿":(volumeLevel <= 75)?"󰖀":"󰕾"
                                     color: Constants.colPurple
@@ -420,21 +365,14 @@ Item {
                                     font.family: Constants.fontFamily
                                     font.bold: true
                                     Layout.rightMargin: 8
-                                    
                                 }
                                 //["", "", "", "", ""]
-                            //Tray{}
                             }
                         }
                     }
-                    Rectangle {
-                        Layout.preferredWidth: 1
-                        Layout.preferredHeight: 16
-                        Layout.alignment: Qt.AlignVCenter
-                        Layout.leftMargin: 0
-                        Layout.rightMargin: 8
-                        color: Constants.colMuted
-                    }
+                    Spacer{}
+                    Tray{}
+                    Spacer{}
                     Button {
                         Layout.alignment: Qt.AlignVCenter
                         Text{
