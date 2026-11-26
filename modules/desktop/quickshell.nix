@@ -6,7 +6,7 @@ in
     home.packages = with pkgs; [
         quickshell
         jq #json parser
-        ncal #calender
+        util-linux #calender
     ];
     xdg.configFile."quickshell" = {
         source = config.lib.file.mkOutOfStoreSymlink quickshellConfig;
