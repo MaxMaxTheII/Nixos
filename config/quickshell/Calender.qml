@@ -1,25 +1,37 @@
 import Quickshell
 //import Quickshell.Wayland
-//import Quickshell.Io
+import Quickshell.Io
 //import Quickshell.Hyprland
 import QtQuick
+import QtQml
 //import QtQuick.Layouts
 //import QtQuick.Controls
 
 Text {
     id: root
     property string layout:"HH:mm" 
-    text: Qt.formatDateTime(new Date(), layout)
+    property string calenderOutput: ""
+    property var currentTime: new Date()
+    text: Qt.formatDateTime(currentTime, layout)
     color: Constants.colCyan
     font.pixelSize: Constants.fontSize
     font.family: Constants.fontFamily
     font.bold: true
     anchors.centerIn: parent
+    Process {
+        id: calendarProc
+        command: ["cal", "-y"]
+        running: true
+
+        stdout: StdioCollector {
+            onStreamFinished: root.calendarOutput = this.text
+        }
+    }
     Timer {
         interval: 1000
         running: true
         repeat: true
-        onTriggered: root.text = Qt.formatDateTime(new Date(), clockText.layout)
+        onTriggered: root.currentTime = new Date()
     }
     MouseArea {
         id:ma
@@ -37,6 +49,6 @@ Text {
     HoverMenu{
         id:calenderPopup
         anchor.item:root
-        Text{id:cal;text:"asdasd"}
+        Text{id:cal;text:root.calenderOutput;color:Constants.colRed}
     }
 }
