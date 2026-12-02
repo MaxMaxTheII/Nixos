@@ -96,6 +96,21 @@
 
   # Enable CUPS to print documents.
     services.printing.enable = true;
+    services.avahi = {
+        enable = true;
+        nssmdns4 = true;
+        openFirewall = true;
+    };
+
+    services.printing = {
+        enable = true;
+        drivers = with pkgs; [
+            cups-filters
+            cups-browsed
+        ];
+    };
+    services.ipp-usb.enable = true;
+    # services.printing.drivers = [ pkgs.hplip ];
 
     security.pam.services.hyprlock = {};
 

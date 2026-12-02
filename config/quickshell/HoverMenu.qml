@@ -2,40 +2,96 @@ import Quickshell
 import QtQml
 import QtQuick
 
-
 PopupWindow {
-    id: root 
-//    anchor.item: systemStatsButton
-    anchor.gravity:Edges.Bottom
-    visible:false
-    default property alias content: popupContent.data
-    Item {
-        id: popupContent
-        anchors.fill: parent
-        opacity: 1
+    id: root
+
+    anchor.gravity: Edges.Bottom
+    visible: false
+    color: "transparent"
+
+    property int padding: 12
+    property int maxWidth: 600
+
+    // Set by the widget that opens this popup.
+    property bool sourceHovered: false
+
+    // Exposed so the parent can react to popup hover.
+    property bool pointerInside: false
+
+    implicitWidth: Math.min(
+        contentHost.childrenRect.width + padding * 2,
+        maxWidth
+    )
+    implicitHeight: contentHost.childrenRect.height + padding * 2
+
+    default property alias content: contentHost.data
+
+    function closeLater() {
+        popupTimer.restart()
     }
-    MouseArea{
-        id:popupArea
-        anchors.fill: parent
-        hoverEnabled: true
-        onExited: popupTimer.restart()
-        onEntered: {
-            popupTimer.stop()
-            fadeOut.stop()
-            popupContent.opacity = 1
+
+    Item {
+        id: contentHost
+        x: root.padding
+        y: root.padding
+
+        implicitWidth: childrenRect.width
+        implicitHeight: childrenRect.height
+
+        width: implicitWidth
+        height: implicitHeight
+    //   anchors.fill: parent
+    //   anchors.margins: root.padding
+
+        HoverHandler {
+            id: popupHover
+
+            onHoveredChanged: {
+                root.pointerInside = hovered
+
+                if (hovered) {
+                    popupTimer.stop()
+                    fadeOut.stop()
+                    contentHost.opacity = 1
+                } else {
+                    popupTimer.restart()
+                }
+            }
         }
     }
-    Timer{
-        id:popupTimer
-        interval:500
-        onTriggered:{if(!popupArea.containsMouse){root.visible = false }}
+
+    Timer {
+        id: popupTimer
+        interval: 500
+
+        onTriggered: {
+            if (!root.sourceHovered && !root.pointerInside)
+                fadeOut.restart()
+        }
     }
-    OpacityAnimator {
-        id:fadeOut
-        target: root
+
+    NumberAnimation {
+        id: fadeOut
+        target: contentHost
+        property: "opacity"
         from: 1
         to: 0
-        duration: 2000
-        onFinished: root.visible = false    
+        duration: 200
+
+        onFinished: {
+            if (!root.sourceHovered && !root.pointerInside)
+                root.visible = false
+        }
+    }
+
+    onVisibleChanged: {
+        if (visible) {
+            popupTimer.stop()
+            fadeOut.stop()
+            contentHost.opacity = 1
+        } else {
+            pointerInside = false
+        }
     }
 }
+

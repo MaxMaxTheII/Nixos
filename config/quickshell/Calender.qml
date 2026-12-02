@@ -4,29 +4,25 @@ import Quickshell.Io
 //import Quickshell.Hyprland
 import QtQuick
 import QtQml
-//import QtQuick.Layouts
-//import QtQuick.Controls
+import QtQuick.Layouts
+import QtQuick.Controls
 
 Text {
     id: root
     property string layout:"HH:mm" 
     property string calenderOutput: ""
     property var currentTime: new Date()
-    text: Qt.formatDateTime(currentTime, layout)
+    property bool expanded: ma.containsMouse || calenderPopup.pointerInside
+
+    text: Qt.formatDateTime(
+        currentTime,
+        expanded ? "dd, MM dd - HH:mm" : "HH:mm"
+    )
     color: Constants.colCyan
     font.pixelSize: Constants.fontSize
     font.family: Constants.fontFamily
     font.bold: true
     anchors.centerIn: parent
-    Process {
-        id: calendarProc
-        command: ["cal", "-y"]
-        running: true
-
-        stdout: StdioCollector {
-            onStreamFinished: root.calendarOutput = this.text
-        }
-    }
     Timer {
         interval: 1000
         running: true
@@ -38,17 +34,52 @@ Text {
         anchors.fill: parent
         hoverEnabled:true
         onEntered: {
-            root.layout = "dd, MM dd - HH:mm";
-            calenderPopup.visible = true;
+            calenderPopup.sourceHovered = true
+            calenderPopup.visible = true
         }
         onExited: {
-            root.layout = "HH:mm";
-            calenderPopup.popupTimer.restart();
+            calenderPopup.sourceHovered = false
+            calenderPopup.closeLater()
         }
     }
     HoverMenu{
         id:calenderPopup
         anchor.item:root
-        Text{id:cal;text:root.calenderOutput;color:Constants.colRed}
+        GridLayout {
+            columns: 2
+
+            DayOfWeekRow {
+                locale: monthGrid.locale
+                Layout.column: 1
+                Layout.fillWidth: true
+            }
+
+            WeekNumberColumn {
+                month: monthGrid.month
+                year: monthGrid.year
+                locale: monthGrid.locale
+                Layout.fillHeight: true
+            }
+            MonthGrid {
+                id: monthGrid
+
+                width: 260
+                month: new Date().getMonth()
+                year: new Date().getFullYear()
+
+                delegate: Text {
+                    required property var model
+
+                    text: model.day
+                    horizontalAlignment: Text.AlignHCenter
+                    verticalAlignment: Text.AlignVCenter
+
+                    color: model.today ? Constants.colCyan : Constants.colRed
+                    font.bold: model.today
+                    font.pixelSize: Constants.fontSize
+                    opacity: model.month === monthGrid.month ? 1 : 0.3
+                }
+            }
+        }
     }
 }

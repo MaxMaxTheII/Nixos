@@ -322,11 +322,13 @@ Item {
                             id:maSystemMenu
                             anchors.fill: parent
                             hoverEnabled: true
-//                            onExited:systemStats.popupTimer.restart()
-                            //onExited:systemStats.deactivate()
-                            onEntered:{
-                                systemStats.visible=true;
-                                //systemStats.activate()
+                            onEntered: {
+                                systemStats.sourceHovered = true
+                                systemStats.visible = true
+                            }
+                            onExited: {
+                                systemStats.sourceHovered = false
+                                systemStats.closeLater()
                             }
                         }
                         HoverMenu{
