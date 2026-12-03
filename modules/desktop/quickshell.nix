@@ -1,7 +1,7 @@
 {pkgs, config, ...}:
 let
     quickshellConfig = "${config.home.homeDirectory}/dotfiles/config/quickshell";
-    hemeDir = "${config.home.homeDirectory}/.local/state/quickshell";
+    themeDir = "${config.home.homeDirectory}/.local/state/quickshell";
 
     c = config.lib.stylix.colors.withHashtag;
 
