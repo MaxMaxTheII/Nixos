@@ -40,8 +40,7 @@ in
     xdg.configFile."quickshell" = {
         source = config.lib.file.mkOutOfStoreSymlink quickshellConfig;
     };
-  xdg.configFile."quickshell/Theme.qml".source = themeQml;
-  xdg.configFile."quickshell/qmldir".text = ''
-    singleton Theme 1.0 Theme.qml
-  '';
+    home.activation.generateQuickshellTheme = config.lib.dag.entryAfter [ "writeBoundary" ] ''
+        $DRY_RUN_CMD cp ${themeQml} ${quickshellConfig}/Theme.qml
+    '';
 }
