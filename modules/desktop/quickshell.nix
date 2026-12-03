@@ -1,6 +1,8 @@
 {pkgs, config, ...}:
 let
     quickshellConfig = "${config.home.homeDirectory}/dotfiles/config/quickshell";
+    hemeDir = "${config.home.homeDirectory}/.local/state/quickshell";
+
     c = config.lib.stylix.colors.withHashtag;
 
     themeQml = pkgs.writeText "Theme.qml" ''
@@ -40,7 +42,10 @@ in
     xdg.configFile."quickshell" = {
         source = config.lib.file.mkOutOfStoreSymlink quickshellConfig;
     };
-    home.activation.generateQuickshellTheme = config.lib.dag.entryAfter [ "writeBoundary" ] ''
-        $DRY_RUN_CMD cp ${themeQml} ${quickshellConfig}/Theme.qml
-    '';
+    home.activation.generateQuickshellTheme =
+        config.lib.dag.entryAfter [ "writeBoundary" ] ''
+            $DRY_RUN_CMD mkdir -p "${themeDir}"
+            $DRY_RUN_CMD cp ${themeQml} "${themeDir}/Theme.qml"
+            $DRY_RUN_CMD ln -sfn "${themeDir}/Theme.qml" "${quickshellConfig}/Theme.qml"
+        '';
 }
