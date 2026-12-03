@@ -1,6 +1,35 @@
 {pkgs, config, ...}:
 let
     quickshellConfig = "${config.home.homeDirectory}/dotfiles/config/quickshell";
+    c = config.lib.stylix.colors.withHashtag;
+
+    themeQml = pkgs.writeText "Theme.qml" ''
+        pragma Singleton
+        import QtQuick
+
+        QtObject {
+            readonly property color background: "${c.base00}"
+            readonly property color surface: "${c.base01}"
+            readonly property color surfaceVariant: "${c.base02}"
+
+            readonly property color text: "${c.base05}"
+            readonly property color textMuted: "${c.base04}"
+
+            readonly property color red: "${c.base08}"
+            readonly property color orange: "${c.base09}"
+            readonly property color yellow: "${c.base0A}"
+            readonly property color green: "${c.base0B}"
+            readonly property color cyan: "${c.base0C}"
+            readonly property color blue: "${c.base0D}"
+            readonly property color purple: "${c.base0E}"
+
+            readonly property color primary: "${c.base0D}"
+            readonly property color secondary: "${c.base0E}"
+            readonly property color accent: "${c.base0C}"
+            readonly property color border: "${c.base02}"
+        }
+    '';
+
 in 
 {
     home.packages = with pkgs; [
@@ -11,4 +40,8 @@ in
     xdg.configFile."quickshell" = {
         source = config.lib.file.mkOutOfStoreSymlink quickshellConfig;
     };
+  xdg.configFile."quickshell/Theme.qml".source = themeQml;
+  xdg.configFile."quickshell/qmldir".text = ''
+    singleton Theme 1.0 Theme.qml
+  '';
 }
