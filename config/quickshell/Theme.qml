@@ -1,0 +1,1 @@
+/home/max/.local/state/quickshell/Theme.qml

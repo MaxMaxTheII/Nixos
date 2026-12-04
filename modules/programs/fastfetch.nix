@@ -7,7 +7,7 @@ in
 
     programs.fastfetch = {
         enable = true;
-        package = unstable.fastfetch;
+#        package = unstable.fastfetch;
         settings = {
             logo = {
                 color = {

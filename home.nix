@@ -29,7 +29,7 @@
     ];
     home.username = "max";
     home.homeDirectory = "/home/max";
-    home.stateVersion = "26.05";
+    home.stateVersion = "26.11";
     home.sessionVariables = {
         EDITOR = "nvim";
         QT_WAYLAND_DISABLE_WINDOWDECORATION = "1";

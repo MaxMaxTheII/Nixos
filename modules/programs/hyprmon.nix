@@ -4,7 +4,8 @@ let
 in 
 {
     home.packages = [
-        unstable.hyprmon
+        #unstable.hyprmon
+        hyprmon
     ];
     wayland.windowManager.hyprland.extraConfig = lib.mkAfter ''
         require("hyprmon")
