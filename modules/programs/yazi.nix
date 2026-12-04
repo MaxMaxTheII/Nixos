@@ -5,9 +5,9 @@
 
         settings = { 
             opener = { 
-                pdf-viewer = [ { run = ''zathura "$@"''; orphan = true; } ];
-                text-edit = [ { run = ''nvim "$@"''; block = true; } ];
-                open = [ { run = ''xdg-open "$@"''; orphan = true; } ]; 
+                pdf-viewer = [ { run = ''zathura %s''; orphan = true; } ];
+                text-edit = [ { run = ''nvim %s''; block = true; } ];
+                open = [ { run = ''xdg-open %s''; orphan = true; } ]; 
             };
             open.rules = [ 
             # PDFs -> Zathura 
