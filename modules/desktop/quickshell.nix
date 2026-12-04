@@ -45,6 +45,8 @@ in
     home.activation.generateQuickshellTheme =
         config.lib.dag.entryAfter [ "writeBoundary" ] ''
             $DRY_RUN_CMD mkdir -p "${themeDir}"
+            $DRY_RUN_CMD rm -f "${themeDir}/Theme.qml"
+            $DRY_RUN_CMD rm -f "${quickshellConfig}/Theme.qml"
             $DRY_RUN_CMD cp ${themeQml} "${themeDir}/Theme.qml"
             $DRY_RUN_CMD ln -sfn "${themeDir}/Theme.qml" "${quickshellConfig}/Theme.qml"
         '';
