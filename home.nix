@@ -16,6 +16,7 @@
         ./modules/programs/vesktop.nix
         ./modules/programs/yazi.nix
         ./modules/programs/ipe.nix
+        ./modules/programs/nandeck.nix
         ./modules/programs/ghidra.nix
         ./modules/programs/hyprmon.nix
         ./modules/programs/wine.nix
