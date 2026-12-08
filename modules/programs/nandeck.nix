@@ -47,7 +47,7 @@ let
       trap 'rm -rf "$TMP"' EXIT
 
       ${pkgs.curl}/bin/curl -fL \
-        "https://www.nand.it/nandeck/nandeck_wine.zip" \
+        "http://www.nand.it/nandeck/nandeck_wine.zip" \
         -o "$TMP/wine.zip"
 
       ${pkgs.unzip}/bin/unzip -o \
