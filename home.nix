@@ -18,6 +18,7 @@
         ./modules/programs/ipe.nix
         ./modules/programs/ghidra.nix
         ./modules/programs/hyprmon.nix
+        ./modules/programs/wine.nix
 #        ./modules/programs/hyprdynamicmonitors.nix
         inputs.walker.homeManagerModules.default
 #        inputs.elephant.homeManagerModules.default
