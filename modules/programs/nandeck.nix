@@ -12,10 +12,9 @@ let
 
     mkdir -p "$APP_DIR" "$PREFIX"
 
-    # Find an existing installation
-    EXE=$(find "$APP_DIR" -iname nandeck.exe -print -quit || true)
-
     # Download nanDECK if missing
+    EXE=$(find "$APP_DIR" -iname nanDECK.exe -print -quit || true)
+
     if [ -z "$EXE" ]; then
       echo "Downloading nanDECK..."
 
@@ -29,42 +28,29 @@ let
       ${pkgs.unzip}/bin/unzip -o \
         "$TMP/nandeck.zip" -d "$APP_DIR"
 
-      EXE=$(find "$APP_DIR" -iname nandeck.exe -print -quit)
+      EXE=$(find "$APP_DIR" -iname nanDECK.exe -print -quit)
 
       if [ -z "$EXE" ]; then
-        echo "Error: nandeck.exe not found in downloaded archive."
+        echo "Error: nanDECK.exe not found."
         exit 1
       fi
     fi
 
-    # Install the Wine compatibility DLL if needed
+    # Check for optional Wine compatibility DLL
     DLL_DIR="$(dirname "$EXE")"
 
     if [ ! -f "$DLL_DIR/FONTSUB.DLL" ]; then
-      echo "Downloading nanDECK Wine compatibility files..."
-
-      TMP=$(mktemp -d)
-      trap 'rm -rf "$TMP"' EXIT
-
-      ${pkgs.curl}/bin/curl -fL \
-        "http://www.nand.it/nandeck/nandeck_wine.zip" \
-        -o "$TMP/wine.zip"
-
-      ${pkgs.unzip}/bin/unzip -o \
-        "$TMP/wine.zip" -d "$TMP/wine"
-
-      DLL=$(find "$TMP/wine" -iname FONTSUB.DLL -print -quit)
-
-      if [ -n "$DLL" ]; then
-        cp "$DLL" "$DLL_DIR/"
-      fi
+      echo "FONTSUB.DLL is missing."
+      echo "Skipping optional compatibility download."
+      echo "nanDECK will be started without it."
     fi
 
-    # Launch with its own Wine environment
+    # Launch nanDECK
     export WINEPREFIX="$PREFIX"
 
     exec ${wine}/bin/wine "$EXE" "$@"
   '';
+
 in
 {
   home.packages = with pkgs; [
@@ -74,3 +60,4 @@ in
     nandeck
   ];
 }
+
