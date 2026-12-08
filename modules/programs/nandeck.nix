@@ -60,7 +60,7 @@ in
     nandeck
   ];
     xdg.desktopEntries = {
-        tidal-hifi = {
+        nandeck = {
             name = "Nandeck";
             exec = "nandeck";
         };
