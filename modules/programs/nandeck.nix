@@ -59,5 +59,12 @@ in
     bottles
     nandeck
   ];
+    xdg.desktopEntries = {
+        tidal-hifi = {
+            name = "Nandeck";
+            exec = "nandeck";
+        };
+    };
+
 }
 
