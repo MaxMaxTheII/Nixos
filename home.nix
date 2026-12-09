@@ -5,6 +5,7 @@
 #        ./modules/programs/bitwarden-cli.nix
         ./modules/programs/rbw.nix
         ./modules/programs/gimp.nix
+        ./modules/programs/qml.nix
         ./modules/programs/conda.nix
         ./modules/programs/tree.nix
         ./modules/programs/nvim.nix

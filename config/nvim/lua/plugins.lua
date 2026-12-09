@@ -85,14 +85,21 @@ require("lazy").setup({
             })
         end,
     },
-
-    -- 5. LSP Client Config
+    -- LSP Client Config
     {
         "neovim/nvim-lspconfig",
         lazy = false,
         config = function()
-            vim.lsp.enable('texlab')
-            vim.lsp.enable('qmlls')
+            local capabilities =
+                require("cmp_nvim_lsp").default_capabilities()
+
+            -- Enable completion capabilities for all configured servers
+            vim.lsp.config("*", {
+                capabilities = capabilities,
+            })
+
+            vim.lsp.enable("texlab")
+            vim.lsp.enable("qmlls")
         end,
     },
 })

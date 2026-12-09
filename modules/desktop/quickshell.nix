@@ -34,8 +34,10 @@ let
 
 in 
 {
+    qt.enable = true;
     home.packages = with pkgs; [
         quickshell
+        kdePackages.qtdeclarative
         jq #json parser
         util-linux #calender
     ];
@@ -49,5 +51,8 @@ in
             $DRY_RUN_CMD rm -f "${quickshellConfig}/Theme.qml"
             $DRY_RUN_CMD cp ${themeQml} "${themeDir}/Theme.qml"
             $DRY_RUN_CMD ln -sfn "${themeDir}/Theme.qml" "${quickshellConfig}/Theme.qml"
+            if [ ! -e "${quickshellConfig}/.qmlls.ini" ]; then
+                $DRY_RUN_CMD touch "${quickshellConfig}/.qmlls.ini"
+            fi
         '';
 }
