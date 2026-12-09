@@ -5,6 +5,7 @@
         shellAliases = {
             ll = "ls -la";
             nv = "nvim";
+            treecp = ''{ tree; find . -type f -exec sh -c 'for f do echo "\n--- $f ---"; cat "$f"; done' sh {} +; } | wl-copy'';
             sudo = "sudo ";
              # nos = "sudo nixos-rebuild switch --flake ~/dotfiles#nixos -L";
             nos = ''git -C ~/dotfiles add . && git -C ~/dotfiles commit -m "update: $(date)" || true && nh os switch ~/dotfiles --quiet && git -C ~/dotfiles push'';
