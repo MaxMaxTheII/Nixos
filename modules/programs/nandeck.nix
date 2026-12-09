@@ -7,7 +7,7 @@ let
   nandeck = pkgs.writeShellScriptBin "nandeck" ''
     set -euo pipefail
 
-    APP_DIR="$HOME/Applications/nandeck"
+    APP_DIR="$HOME/.local/opt/nandeck"
     PREFIX="$HOME/.local/share/wine/nandeck"
 
     mkdir -p "$APP_DIR" "$PREFIX"
