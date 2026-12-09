@@ -6,6 +6,7 @@
         ./modules/programs/rbw.nix
         ./modules/programs/gimp.nix
         ./modules/programs/conda.nix
+        ./modules/programs/tree.nix
         ./modules/programs/nvim.nix
         ./modules/programs/zathura.nix
         ./modules/programs/bash.nix

@@ -16,7 +16,7 @@ Text {
 
     text: Qt.formatDateTime(
         currentTime,
-        expanded ? "dd, MM dd - HH:mm" : "HH:mm"
+        expanded ? "dd.MM.yyyy - HH:mm" : "HH:mm"
     )
     color: Constants.colCyan
     font.pixelSize: Constants.fontSize
