@@ -192,7 +192,7 @@ Item {
             }
 
             implicitHeight: 30
-            color: Constants.colBg
+            color: Theme.background
 
             margins {
                 top: 0
@@ -205,14 +205,14 @@ Item {
 
             Rectangle {
                 anchors.fill: parent
-                color: Constants.colBg
+                color: Theme.background 
                 component Spacer: Rectangle {
                     Layout.preferredWidth: 1
                     Layout.preferredHeight: 16
                     Layout.alignment: Qt.AlignVCenter
                     Layout.leftMargin: 0
                     Layout.rightMargin: 8
-                    color: Constants.colMuted
+                    color: Theme.textMuted
                 }
                 RowLayout {
                     anchors.left: parent.left
@@ -247,8 +247,9 @@ Item {
                             property bool hasWindows: workspace !== null
                             visible: hasWindows
                             Text {
-                                text: ["I","II","III","IV","V","VI","VII","VIII","IX","X"][index]
-                                color: parent.isActive ? Constants.colCyan : (parent.hasWindows ? Constants.colCyan : Constants.colMuted)
+//                                text: ["I","II","III","IV","V","VI","VII","VIII","IX","X"][index]
+                                text: (index + 1)
+                                color: parent.isActive ? Theme.accent : (parent.hasWindows ? Theme.accent : Theme.textMuted)
                                 font.pixelSize: Constants.fontSize
                                 font.family: Constants.fontFamily
                                 font.bold: true
@@ -258,7 +259,7 @@ Item {
                             Rectangle {
                                 width: 20
                                 height: 3
-                                color: parent.isActive? Constants.colCyan:(parent.workspace && parent.workspace.active) ? Constants.colPurple : Constants.colBg
+                                color: parent.isActive? Theme.accent:(parent.workspace && parent.workspace.active) ? Theme.primary : Theme.background
                                 anchors.horizontalCenter: parent.horizontalCenter
                                 anchors.bottom: parent.bottom
                             }
@@ -278,7 +279,7 @@ Item {
 
                     Text {
                         text: currentLayout
-                        color: Constants.colFg
+                        color: Theme.textMuted
                         font.pixelSize: Constants.fontSize
                         font.family: Constants.fontFamily
                         font.bold: true
@@ -289,7 +290,7 @@ Item {
 
                     Text {
                         text: activeWindow
-                        color: Constants.colPurple
+                        color: Theme.secondary
                         font.pixelSize: Constants.fontSize
                         font.family: Constants.fontFamily
                         font.bold: true
@@ -313,7 +314,7 @@ Item {
                     Text{
                         id:systemStatsButton
                         text:"󱗼"
-                        color: Constants.colYellow
+                        color: Theme.yellow
                         font.pixelSize: Constants.fontSize
                         font.family: Constants.fontFamily
                         font.bold: true
@@ -332,13 +333,12 @@ Item {
                             }
                         }
                         HoverMenu{
-                        //HM{
                             id:systemStats
                             anchor.item : systemStatsButton
                             ColumnLayout{
                                 Text {
                                     text: "  " + cpuUsage + "%"
-                                    color: Constants.colYellow
+                                    color: Theme.yellow
                                     font.pixelSize: Constants.fontSize
                                     font.family: Constants.fontFamily
                                     font.bold: true
@@ -346,7 +346,7 @@ Item {
                                 }
                                 Text {
                                     text: "  " + memUsage + "%"
-                                    color: Constants.colCyan
+                                    color: Theme.cyan
                                     font.pixelSize: Constants.fontSize
                                     font.family: Constants.fontFamily
                                     font.bold: true
@@ -354,7 +354,7 @@ Item {
                                 }
                                 Text {
                                     text: "  " + diskUsage + "%"
-                                    color: Constants.colBlue
+                                    color: Theme.blue
                                     font.pixelSize: Constants.fontSize
                                     font.family: Constants.fontFamily
                                     font.bold: true
@@ -362,8 +362,7 @@ Item {
                                 }
                                 Text {
                                     text: (volumeLevel == 0)?"󰝟":(volumeLevel <= 25)?"󰕿":(volumeLevel <= 75)?"󰖀":"󰕾"
-                                    color: Constants.colPurple
-                                    //font.pixelSize: Constants.fontSize
+                                    color: Theme.purple
                                     font.family: Constants.fontFamily
                                     font.bold: true
                                     Layout.rightMargin: 8
@@ -377,12 +376,10 @@ Item {
                     Spacer{}
                     Button {
                         Layout.alignment: Qt.AlignVCenter
-                        Text{
-                            id:button_text
-                            text:" ⏻ "
-                            color: Constants.colRed
-                            font.family: Constants.fontFamily
-                            font.bold: true
+                        Image {
+                            anchors.fill: parent
+                            source: Constants.logo
+                            fillMode: Image.PreserveAspectFit
                         }
                         Process{
                             id:wlogout_process

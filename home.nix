@@ -7,6 +7,7 @@
         ./modules/programs/gimp.nix
         ./modules/programs/qml.nix
         ./modules/programs/conda.nix
+        ./modules/programs/qtcreator.nix
         ./modules/programs/tree.nix
         ./modules/programs/nvim.nix
         ./modules/programs/zathura.nix
