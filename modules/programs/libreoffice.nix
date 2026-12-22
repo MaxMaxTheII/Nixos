@@ -2,6 +2,6 @@
 {
     home.packages = [
         pkgs.libreoffice-qt
-        hunspell # libre office- spellchecker
+        pkts.hunspell # libre office- spellchecker
     ];
 }
