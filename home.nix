@@ -14,6 +14,7 @@
         ./modules/programs/bash.nix
         ./modules/programs/cava.nix
         ./modules/programs/walker.nix
+        ./modules/programs/libreoffice.nix
         ./modules/programs/librewolf.nix
         ./modules/programs/fastfetch.nix
         ./modules/programs/vesktop.nix
@@ -61,7 +62,7 @@
         gnome-calculator
     #H   
         htop
-        hunspell # libre office- spellchecker
+        
     #    hyprland
         hyprshot
 	    hyprshutdown
@@ -74,7 +75,7 @@
     #    kitty
     #L   
         libnotify
-        libreoffice-qt
+        
     #M
 #        mathematica
     #N  
