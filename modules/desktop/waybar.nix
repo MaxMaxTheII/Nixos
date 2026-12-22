@@ -1,7 +1,9 @@
-{config, ...}:
+{config, pkgs, ...}:
 {
     stylix.targets.waybar.enable = true;
-
+    home.packages = [
+        wttrbar #weather for waybar
+    ]
     programs.waybar = {
         enable = true;
         settings = {

@@ -101,7 +101,7 @@
         wireshark
         wl-clipboard
         wtype
-        wttrbar # weather for waybar
+        # wttrbar # weather for waybar
     #X
     #Y  
     #Z
