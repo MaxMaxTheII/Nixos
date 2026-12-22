@@ -105,7 +105,7 @@
     #X
     #Y  
     #Z
-        zathura
+    #    zathura
         zip
     ];
 
