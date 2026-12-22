@@ -18,8 +18,8 @@ Item {
     property string currentLayout: "Tile"
 
     // CPU tracking
-    property var lastCpuIdle: 0
-    property var lastCpuTotal: 0
+    property int lastCpuIdle: 0
+    property int lastCpuTotal: 0
 
     // Kernel version
     Process {
