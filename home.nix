@@ -51,7 +51,7 @@
     #C 
     #     cava
     #D 
-        (discord.override { withOpenASAR = false; }) # only the icon
+    #    (discord.override { withOpenASAR = false; }) # only the icon
     #E
     #F 
 #       fastfetch
@@ -114,7 +114,7 @@
     };
 
     xdg.desktopEntries = {
-        discord = {
+        /*discord = {
             name = "Discord";
             exec = "vesktop %U";
             icon = "discord"; # This uses the official Discord icon
@@ -130,7 +130,7 @@
             exec = "vesktop %U";
             noDisplay = true;
 
-        };
+        };*/
         tidal-hifi = {
             name = "Tidal";
             exec = "tidal-hifi --no-sandbox";
