@@ -45,8 +45,8 @@ in
     stylix.targets.hyprland.enable = true;
 
     home.packages = [
-        hyprshot
-        hyprshutdown
+        pkgs.hyprshot
+        pkgs.hyprshutdown
     ];
     wayland.windowManager.hyprland = {
         enable = true;
