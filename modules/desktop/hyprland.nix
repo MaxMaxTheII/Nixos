@@ -44,6 +44,10 @@ in
 {
     stylix.targets.hyprland.enable = true;
 
+    home.packages = [
+        hyprshot
+        hyprshutdown
+    ];
     wayland.windowManager.hyprland = {
         enable = true;
         configType = "lua";

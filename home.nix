@@ -20,6 +20,8 @@
         ./modules/programs/vesktop.nix
         ./modules/programs/yazi.nix
         ./modules/programs/ipe.nix
+        ./modules/programs/tidal-hifi.nix
+        ./modules/programs/gnome-calculator.nix
         ./modules/programs/nandeck.nix
         ./modules/programs/ghidra.nix
         ./modules/programs/hyprmon.nix
@@ -59,13 +61,13 @@
     #G 
         gdb
 #        ghidra
-        gnome-calculator
+    #    gnome-calculator
     #H   
         htop
         
     #    hyprland
-        hyprshot
-	    hyprshutdown
+    #    hyprshot
+	#    hyprshutdown
 #        hyprsunset
     #I  
  #       ipe
@@ -85,7 +87,6 @@
         poetry
         pwntools
     #Q
-#        quickshell
     #R
     #S  
         sl
@@ -93,7 +94,7 @@
     #T 
         texlab
         texliveFull
-        tidal-hifi
+    #    tidal-hifi
     #U
         unzip
     #V  
@@ -101,11 +102,9 @@
         wireshark
         wl-clipboard
         wtype
-        # wttrbar # weather for waybar
     #X
     #Y  
     #Z
-    #    zathura
         zip
     ];
 
@@ -114,30 +113,6 @@
     };
 
     xdg.desktopEntries = {
-        /*discord = {
-            name = "Discord";
-            exec = "vesktop %U";
-            icon = "discord"; # This uses the official Discord icon
-            genericName = "Internet Messenger";
-            categories = [ "Network" "InstantMessaging" "Chat" ];
-            terminal = false;
-            settings = {
-                StartupWMClass = "vesktop"; # Helps Hyprland group the window correctly
-            };
-        };
-        vesktop = {
-            name = "Vesktop";
-            exec = "vesktop %U";
-            noDisplay = true;
-
-        };*/
-        tidal-hifi = {
-            name = "Tidal";
-            exec = "tidal-hifi --no-sandbox";
-            icon = "tidal-hifi";
-            genericName = "Music Stream";
-            categories = ["AudioVideo" "Audio" "Music" "Network"];
-        };
         htop = {
             name = "Htop";
             noDisplay = true;
